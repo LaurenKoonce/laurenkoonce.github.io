@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,48 +6,113 @@
 <meta name="description" content="Research exploring how sea-level rise and changing coastal groundwater conditions may affect buried electrical infrastructure in Seattle.">
 <title>Sea Level Rise & Underground Infrastructure Risk | Lauren Koonce</title>
 <link rel="stylesheet" href="../styles.css">
+
 <style>
+/* Keep project content compact */
+.project-visual.project-hero {
+  max-width: 680px;
+  margin: 1.5rem auto 2.5rem;
+}
 .article-image {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 12px;
+  border-radius: 10px;
 }
 .article-figure {
   margin: 0;
+  min-width: 0;
 }
 .article-figure figcaption {
-  margin-top: .6rem;
+  margin-top: .4rem;
+  font-size: .82rem;
+}
+.project-body article h2 {
+  font-size: 1.35rem;
+  margin-top: 2rem;
+  margin-bottom: .65rem;
+}
+.project-body article p {
+  margin-top: 0;
+  margin-bottom: 1rem;
 }
 .model-layout {
   display: grid;
-  grid-template-columns: 1.35fr .85fr;
-  gap: 2rem;
+  grid-template-columns: 1.5fr .75fr;
+  gap: 1.5rem;
   align-items: start;
-  margin: 1.5rem 0 2rem;
+  margin: 1rem 0 1.5rem;
 }
-.model-layout p {
-  margin-top: 0;
+.model-layout figure {
+  max-width: 310px;
+  justify-self: end;
+}
+.model-layout img {
+  width: 100%;
+  height: auto;
+}
+.field-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 1.75rem;
+  align-items: start;
+}
+.field-gallery img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
 }
 .material-gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  margin: 2rem 0;
+  margin: 1.25rem 0 1.75rem;
+  align-items: start;
+}
+.material-gallery img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
 }
 .exposure-gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  margin: 2rem 0;
+  margin: 1.25rem 0;
+}
+.exposure-gallery img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  background: #f3f3f0;
+  border-radius: 10px;
+}
+.project-body {
+  gap: 2rem;
+}
+.project-aside {
+  font-size: .9rem;
 }
 @media (max-width: 700px) {
+  .project-visual.project-hero {
+    max-width: 100%;
+  }
   .model-layout {
     grid-template-columns: 1fr;
   }
+  .model-layout figure {
+    max-width: 360px;
+    justify-self: start;
+  }
+  .field-gallery,
   .material-gallery,
   .exposure-gallery {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+  }
+  .field-gallery img,
+  .material-gallery img {
+    height: 145px;
   }
 }
 </style>
@@ -107,11 +171,10 @@
 <p>I processed groundwater projections to evaluate depth to groundwater across three generalized subsurface permeability conditions: low, moderate, and high. I also examined projected changes in the freshwater-saltwater interface to identify areas where saline groundwater may move closer to the land surface and buried infrastructure.</p>
 </div>
 
-<!-- GROUNDWATER PROJECTION GIF -->
-<figure class="article-figure">
-<img src="../assets/GWModeling.gif" alt="Seattle groundwater projections across sea-level-rise scenarios" class="article-image">
-<figcaption class="small">Modeled groundwater response across sea-level-rise scenarios in Seattle.</figcaption>
-</figure>
+<!-- ANIMATED GROUNDWATER Video -->
+<video autoplay loop muted playsinline class="article-image">
+  <source src="../assets/GWModeling.mov" type="video/quicktime">
+</video>
 </div>
 
 <h2>Infrastructure exposure assessment</h2>
@@ -131,31 +194,36 @@
 <h2>Field monitoring & material testing</h2>
 <p>The field component examines conditions experienced by underground electrical infrastructure. I have helped develop monitoring approaches for coastal utility vaults to measure water levels, electrical conductivity, and hydrogen sulfide (H₂S) gas concentrations. These measurements help characterize groundwater conditions, dissolved ions, and potential gas accumulation in confined underground spaces.</p>
 
-<!-- FIELD MONITORING PHOTO -->
+<!-- FIELD PHOTOS -->
 <div class="field-gallery">
+
 <figure class="article-figure">
-<img src="../assets/H2SSensor.jpg" alt="Field monitoring and H2S data collection." class="article-image">
-<figcaption class="small">Field Monitoring Data</figcaption>
+<img src="../assets/H2SSensor.jpg" alt="Field monitoring and H2S data collection" class="article-image" loading="lazy">
+<figcaption>Field monitoring and H₂S data collection</figcaption>
 </figure>
-  
+
 <figure class="article-figure">
-<img src="../assets/IMG_4617.jpg" alt="Chemical Composition Testing of Field Materials" class="article-image">
-<figcaption class="small">Chemical composition testing of field materials</figcaption>
+<img src="../assets/IMG_4617.jpg" alt="Chemical composition testing of field materials" class="article-image" loading="lazy">
+<figcaption>Chemical composition testing of field materials</figcaption>
 </figure>
+
+</div>
 
 <p>I also helped establish a field exposure experiment across the study areas using copper, 409 stainless steel, and concrete specimens. The materials are buried at different depths to investigate how soil and groundwater conditions may affect common infrastructure materials over time.</p>
 
 <!-- MATERIAL TESTING PHOTOS -->
 <div class="material-gallery">
+
 <figure class="article-figure">
-<img src="../assets/IMG_3506.jpg" alt="Metal specimens used in the material exposure experiment" class="article-image">
-<figcaption class="small">Metal exposure specimens</figcaption>
+<img src="../assets/IMG_3506.jpg" alt="Metal specimens used in the material exposure experiment" class="article-image" loading="lazy">
+<figcaption>Metal exposure specimens</figcaption>
 </figure>
 
 <figure class="article-figure">
-<img src="../assets/FieldMaterials.jpg" alt="Test pit dug at Downtown study area" class="article-image">
-<figcaption class="small">Test pit dug at Downtown study area</figcaption>
+<img src="../assets/FieldMaterials.jpg" alt="Test pit dug at Downtown study area" class="article-image" loading="lazy">
+<figcaption>Test pit at the Downtown study area</figcaption>
 </figure>
+
 </div>
 
 <p>Laboratory work includes evaluating metal condition and mass changes, along with investigating chemical exposure in concrete, soil, and water. Together, these methods provide insight into potential corrosion and material degradation pathways.</p>
@@ -168,14 +236,16 @@
 
 <!-- EXPOSURE PROJECTIONS AT THE BOTTOM -->
 <h2>Groundwater & infrastructure exposure projections</h2>
-<p class="small">Modeled exposure across future sea-level-rise scenarios and subsurface conditions.</p>
+<p>Modeled exposure across future sea-level-rise scenarios and subsurface conditions.</p>
 
 <div class="exposure-gallery">
-<!-- Add first exposure projection image here -->
-<!-- <img src="../assets/exposure-projection-1.jpg" alt="Groundwater exposure projection" class="article-image"> -->
 
-<!-- Add second exposure projection image here -->
-<!-- <img src="../assets/exposure-projection-2.jpg" alt="Infrastructure exposure projection" class="article-image"> -->
+<!-- Add your first exposure projection image here -->
+<!-- <img src="../assets/exposure-projection-1.jpg" alt="Groundwater exposure projection"> -->
+
+<!-- Add your second exposure projection image here -->
+<!-- <img src="../assets/exposure-projection-2.jpg" alt="Infrastructure exposure projection"> -->
+
 </div>
 
 </article>

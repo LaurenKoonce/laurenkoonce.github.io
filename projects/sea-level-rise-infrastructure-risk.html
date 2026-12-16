@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,12 +58,25 @@
   margin: 1rem 0 1.5rem;
 }
 
-.model-layout video {
+.model-video {
   width: 100%;
   max-width: 310px;
   justify-self: end;
+}
+
+.model-video video {
+  width: 100%;
   height: auto;
+  display: block;
   border-radius: 10px;
+}
+
+.model-video figcaption {
+  font-size: 8px;
+  line-height: 1.4;
+  margin-top: 5px;
+  color: #666;
+  text-align: left;
 }
 
 .field-gallery,
@@ -121,7 +133,7 @@
     grid-template-columns: 1fr;
   }
 
-  .model-layout video {
+  .model-video {
     max-width: 100%;
     justify-self: start;
   }
@@ -136,21 +148,6 @@
   .material-gallery img {
     height: 180px;
   }
-  .model-layout video {
-  width: 100%;
-  max-width: 310px;
-  height: auto;
-  justify-self: end;
-}
-
-.video-caption {
-  font-size: 15px;
-  line-height: 1.5;
-  color: #555;
-  text-align: right;
-  max-width: 310px;
-  margin: 8px 0 0 auto;
-}
 }
 </style>
 </head>
@@ -202,23 +199,20 @@
 <h2>Groundwater modeling & GIS analysis</h2>
 
 <div class="model-layout">
-<div>
-<p>I used groundwater projections from the USGS Coastal Storm Modeling System (CoSMoS) to examine potential changes under a range of sea-level-rise scenarios, from baseline conditions to 3 meters of sea-level rise.</p>
+  <div>
+    <p>I used groundwater projections from the USGS Coastal Storm Modeling System (CoSMoS) to examine potential changes under a range of sea-level-rise scenarios, from baseline conditions to 3 meters of sea-level rise.</p>
 
-<p>I processed groundwater projections to evaluate depth to groundwater across three generalized subsurface permeability conditions: low, moderate, and high. I also examined projected changes in the freshwater-saltwater interface to identify areas where saline groundwater may move closer to the land surface and buried infrastructure.</p>
-</div>
+    <p>I processed groundwater projections to evaluate depth to groundwater across three generalized subsurface permeability conditions: low, moderate, and high. I also examined projected changes in the freshwater-saltwater interface to identify areas where saline groundwater may move closer to the land surface and buried infrastructure.</p>
+  </div>
 
-<!-- GROUNDWATER MOVIE -->
-<div class="model-layout">
-  <video autoplay loop muted playsinline preload="auto">
-    <source src="../assets/GWMov.mp4" type="video/mp4">
-    Your browser does not support embedded video.
-  </video>
-
-  <p class="video-caption">
-    Projected Water Table Depths with Moderately Permeable Geology
-    for Seattle City Light Service Area
-  </p>
+  <!-- GROUNDWATER MOVIE AND CAPTION -->
+  <figure class="article-figure model-video">
+    <video autoplay loop muted playsinline preload="auto">
+      <source src="../assets/GWMov.mp4" type="video/mp4">
+      Your browser does not support embedded video.
+    </video>
+    <figcaption>Projected Water Table Depths with Moderately Permeable Geology for Seattle City Light Service Area</figcaption>
+  </figure>
 </div>
 
 <h2>Infrastructure exposure assessment</h2>

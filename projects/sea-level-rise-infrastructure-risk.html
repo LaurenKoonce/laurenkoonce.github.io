@@ -136,6 +136,21 @@
   .material-gallery img {
     height: 180px;
   }
+  .model-layout video {
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  justify-self: end;
+}
+
+.video-caption {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #555;
+  text-align: right;
+  max-width: 310px;
+  margin: 8px 0 0 auto;
+}
 }
 </style>
 </head>
@@ -194,10 +209,16 @@
 </div>
 
 <!-- GROUNDWATER MOVIE -->
-<video autoplay loop muted playsinline preload="auto">
-  <source src="../assets/GWMov.mp4" type="video/mp4">
-  Your browser does not support embedded video.
-</video>
+<div class="model-layout">
+  <video autoplay loop muted playsinline preload="auto">
+    <source src="../assets/GWMov.mp4" type="video/mp4">
+    Your browser does not support embedded video.
+  </video>
+
+  <p class="video-caption">
+    Projected Water Table Depths with Moderately Permeable Geology
+    for Seattle City Light Service Area
+  </p>
 </div>
 
 <h2>Infrastructure exposure assessment</h2>

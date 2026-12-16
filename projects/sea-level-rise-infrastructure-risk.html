@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,34 +9,48 @@
 <link rel="stylesheet" href="../styles.css">
 
 <style>
-/* Keep project content compact */
 .project-visual.project-hero {
-  max-width: 680px;
-  margin: 1.5rem auto 2.5rem;
+  max-width: 100%;
+  margin: 1.5rem 0 2.5rem;
 }
+
+.project-visual.project-hero img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 10px;
+}
+
 .article-image {
   width: 100%;
   height: auto;
   display: block;
   border-radius: 10px;
 }
+
 .article-figure {
   margin: 0;
   min-width: 0;
 }
+
 .article-figure figcaption {
   margin-top: .4rem;
   font-size: .82rem;
 }
+
 .project-body article h2 {
   font-size: 1.35rem;
   margin-top: 2rem;
   margin-bottom: .65rem;
 }
+
 .project-body article p {
   margin-top: 0;
   margin-bottom: 1rem;
 }
+
 .model-layout {
   display: grid;
   grid-template-columns: 1.5fr .75fr;
@@ -43,26 +58,16 @@
   align-items: start;
   margin: 1rem 0 1.5rem;
 }
-.model-layout figure {
+
+.model-layout video {
+  width: 100%;
   max-width: 310px;
   justify-self: end;
-}
-.model-layout img {
-  width: 100%;
   height: auto;
+  border-radius: 10px;
 }
-.field-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 1.25rem 0 1.75rem;
-  align-items: start;
-}
-.field-gallery img {
-  width: 100%;
-  height: 175px;
-  object-fit: cover;
-}
+
+.field-gallery,
 .material-gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -70,17 +75,23 @@
   margin: 1.25rem 0 1.75rem;
   align-items: start;
 }
+
+.field-gallery img,
 .material-gallery img {
   width: 100%;
-  height: 175px;
-  object-fit: cover;
+  height: 215px;
+  object-fit: contain;
+  background: #f3f3f0;
+  border-radius: 10px;
 }
+
 .exposure-gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin: 1.25rem 0;
 }
+
 .exposure-gallery img {
   width: 100%;
   height: 190px;
@@ -88,31 +99,42 @@
   background: #f3f3f0;
   border-radius: 10px;
 }
+
 .project-body {
   gap: 2rem;
 }
+
 .project-aside {
   font-size: .9rem;
 }
+
 @media (max-width: 700px) {
   .project-visual.project-hero {
     max-width: 100%;
   }
+
+  .project-visual.project-hero img {
+    height: 220px;
+  }
+
   .model-layout {
     grid-template-columns: 1fr;
   }
-  .model-layout figure {
-    max-width: 360px;
+
+  .model-layout video {
+    max-width: 100%;
     justify-self: start;
   }
+
   .field-gallery,
   .material-gallery,
   .exposure-gallery {
     grid-template-columns: 1fr 1fr;
   }
+
   .field-gallery img,
   .material-gallery img {
-    height: 145px;
+    height: 180px;
   }
 }
 </style>
@@ -150,7 +172,7 @@
 
 <!-- MAIN COVER PHOTO -->
 <div class="project-visual project-hero">
-<img src="../assets/IMG_3078.jpg" alt="Underground electrical utility vault" class="article-image">
+<img src="../assets/IMG_3078.jpg" alt="Underground electrical utility vault">
 </div>
 
 <div class="project-body">
@@ -171,9 +193,10 @@
 <p>I processed groundwater projections to evaluate depth to groundwater across three generalized subsurface permeability conditions: low, moderate, and high. I also examined projected changes in the freshwater-saltwater interface to identify areas where saline groundwater may move closer to the land surface and buried infrastructure.</p>
 </div>
 
-<!-- ANIMATED GROUNDWATER Video -->
-<video autoplay loop muted playsinline class="article-image">
-  <source src="../assets/GWModeling.mov" type="video/quicktime">
+<!-- GROUNDWATER MOVIE -->
+<video autoplay loop muted playsinline preload="metadata">
+  <source src="../assets/GWModeling.mp4" type="video/mp4">
+  Your browser does not support embedded video.
 </video>
 </div>
 
@@ -198,12 +221,12 @@
 <div class="field-gallery">
 
 <figure class="article-figure">
-<img src="../assets/H2SSensor.jpg" alt="Field monitoring and H2S data collection" class="article-image" loading="lazy">
+<img src="../assets/H2SSensor.jpg" alt="Field monitoring and H2S data collection" loading="lazy">
 <figcaption>Field monitoring and H₂S data collection</figcaption>
 </figure>
 
 <figure class="article-figure">
-<img src="../assets/IMG_4617.jpg" alt="Chemical composition testing of field materials" class="article-image" loading="lazy">
+<img src="../assets/IMG_4617.jpg" alt="Chemical composition testing of field materials" loading="lazy">
 <figcaption>Chemical composition testing of field materials</figcaption>
 </figure>
 
@@ -215,12 +238,12 @@
 <div class="material-gallery">
 
 <figure class="article-figure">
-<img src="../assets/IMG_3506.jpg" alt="Metal specimens used in the material exposure experiment" class="article-image" loading="lazy">
+<img src="../assets/IMG_3506.jpg" alt="Metal specimens used in the material exposure experiment" loading="lazy">
 <figcaption>Metal exposure specimens</figcaption>
 </figure>
 
 <figure class="article-figure">
-<img src="../assets/FieldMaterials.jpg" alt="Test pit dug at Downtown study area" class="article-image" loading="lazy">
+<img src="../assets/FieldMaterials.jpg" alt="Test pit dug at Downtown study area" loading="lazy">
 <figcaption>Test pit at the Downtown study area</figcaption>
 </figure>
 

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +7,51 @@
 <meta name="description" content="Research exploring how sea-level rise and changing coastal groundwater conditions may affect buried electrical infrastructure in Seattle.">
 <title>Sea Level Rise & Underground Infrastructure Risk | Lauren Koonce</title>
 <link rel="stylesheet" href="../styles.css">
+<style>
+.article-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+.article-figure {
+  margin: 0;
+}
+.article-figure figcaption {
+  margin-top: .6rem;
+}
+.model-layout {
+  display: grid;
+  grid-template-columns: 1.35fr .85fr;
+  gap: 2rem;
+  align-items: start;
+  margin: 1.5rem 0 2rem;
+}
+.model-layout p {
+  margin-top: 0;
+}
+.material-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.exposure-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+@media (max-width: 700px) {
+  .model-layout {
+    grid-template-columns: 1fr;
+  }
+  .material-gallery,
+  .exposure-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -38,10 +84,9 @@
 
 <div class="container">
 
-<!-- COVER IMAGES -->
-<div class="project-visual project-hero" style="display:grid; grid-template-columns:1.5fr 1fr; gap:1rem; align-items:stretch;">
-<img src="../assets/seattle-groundwater.gif" alt="Seattle groundwater projections across sea-level-rise scenarios" style="width:100%; height:100%; min-height:240px; object-fit:cover; display:block; border-radius:12px;">
-<img src="../assets/vault-cover.jpg" alt="Underground electrical utility vault" style="width:100%; height:100%; min-height:240px; object-fit:cover; display:block; border-radius:12px;">
+<!-- MAIN COVER PHOTO -->
+<div class="project-visual project-hero">
+<img src="../assets/vault-cover.jpg" alt="Underground electrical utility vault" class="article-image">
 </div>
 
 <div class="project-body">
@@ -54,9 +99,20 @@
 <p>The work connects regional groundwater changes to infrastructure exposure through modeling, spatial analysis, field monitoring, and material testing. It focuses on Downtown, Interbay, and the Lower Duwamish River Valley.</p>
 
 <h2>Groundwater modeling & GIS analysis</h2>
+
+<div class="model-layout">
+<div>
 <p>I used groundwater projections from the USGS Coastal Storm Modeling System (CoSMoS) to examine potential changes under a range of sea-level-rise scenarios, from baseline conditions to 3 meters of sea-level rise.</p>
 
 <p>I processed groundwater projections to evaluate depth to groundwater across three generalized subsurface permeability conditions: low, moderate, and high. I also examined projected changes in the freshwater-saltwater interface to identify areas where saline groundwater may move closer to the land surface and buried infrastructure.</p>
+</div>
+
+<!-- GROUNDWATER PROJECTION GIF -->
+<figure class="article-figure">
+<img src="../assets/seattle-groundwater.gif" alt="Seattle groundwater projections across sea-level-rise scenarios" class="article-image">
+<figcaption class="small">Modeled groundwater response across sea-level-rise scenarios in Seattle.</figcaption>
+</figure>
+</div>
 
 <h2>Infrastructure exposure assessment</h2>
 <p>I combined groundwater projections with Seattle City Light infrastructure data to evaluate potential exposure of underground vaults, transformers, and electrical conduits. The analysis considered how modeled groundwater conditions may intersect infrastructure at different burial depths rather than relying on surface flooding alone.</p>
@@ -76,22 +132,22 @@
 <p>The field component examines conditions experienced by underground electrical infrastructure. I have helped develop monitoring approaches for coastal utility vaults to measure water levels, electrical conductivity, and hydrogen sulfide (H₂S) gas concentrations. These measurements help characterize groundwater conditions, dissolved ions, and potential gas accumulation in confined underground spaces.</p>
 
 <!-- FIELD MONITORING PHOTO -->
-<figure style="margin:2rem 0;">
-<img src="../assets/field-monitoring.jpg" alt="Field monitoring equipment" style="width:100%; height:auto; display:block; border-radius:12px;">
+<figure class="article-figure" style="margin:2rem 0;">
+<img src="../assets/field-monitoring.jpg" alt="Field monitoring equipment" class="article-image">
 <figcaption class="small">Field monitoring and environmental data collection.</figcaption>
 </figure>
 
 <p>I also helped establish a field exposure experiment across the study areas using copper, 409 stainless steel, and concrete specimens. The materials are buried at different depths to investigate how soil and groundwater conditions may affect common infrastructure materials over time.</p>
 
 <!-- MATERIAL TESTING PHOTOS -->
-<div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1rem; margin:2rem 0;">
-<figure style="margin:0;">
-<img src="../assets/metal-specimens.jpg" alt="Metal specimens used in the material exposure experiment" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:12px;">
+<div class="material-gallery">
+<figure class="article-figure">
+<img src="../assets/metal-specimens.jpg" alt="Metal specimens used in the material exposure experiment" class="article-image">
 <figcaption class="small">Metal exposure specimens</figcaption>
 </figure>
 
-<figure style="margin:0;">
-<img src="../assets/concrete-samples.jpg" alt="Concrete specimens used in the material exposure experiment" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:12px;">
+<figure class="article-figure">
+<img src="../assets/concrete-samples.jpg" alt="Concrete specimens used in the material exposure experiment" class="article-image">
 <figcaption class="small">Concrete exposure specimens</figcaption>
 </figure>
 </div>
@@ -104,8 +160,17 @@
 <h2>Technical methods</h2>
 <p>Groundwater modeling · Sea-level-rise scenarios · Spatial exposure analysis · Freshwater-saltwater interface · Groundwater hydrology · Python data analysis · Environmental field monitoring · Electrical conductivity · Hydrogen sulfide monitoring · Material exposure experiments · Water and soil chemistry</p>
 
-<h2>Selected work samples</h2>
-<p class="small">Selected maps, analysis figures, and field photographs highlight the progression from regional groundwater projections to infrastructure exposure and field investigation.</p>
+<!-- EXPOSURE PROJECTIONS AT THE BOTTOM -->
+<h2>Groundwater & infrastructure exposure projections</h2>
+<p class="small">Modeled exposure across future sea-level-rise scenarios and subsurface conditions.</p>
+
+<div class="exposure-gallery">
+<!-- Add first exposure projection image here -->
+<!-- <img src="../assets/exposure-projection-1.jpg" alt="Groundwater exposure projection" class="article-image"> -->
+
+<!-- Add second exposure projection image here -->
+<!-- <img src="../assets/exposure-projection-2.jpg" alt="Infrastructure exposure projection" class="article-image"> -->
+</div>
 
 </article>
 

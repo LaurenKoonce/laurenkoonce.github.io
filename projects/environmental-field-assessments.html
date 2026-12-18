@@ -27,19 +27,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0;
-  margin: 2rem 0 3rem;
+  width: 100%;
   min-height: 360px;
+  margin: 2rem 0 3rem;
   overflow: hidden;
 }
 
 .field-gallery figure {
   position: absolute;
+  display: block;
+  flex: 0 0 62%;
   width: 62%;
   max-width: 520px;
   margin: 0;
   opacity: 0;
-  transform: translateX(100%) scale(.78);
+  visibility: hidden;
+  transform: translateX(110%) scale(.78);
   transition: transform .45s ease, opacity .45s ease;
   pointer-events: none;
 }
@@ -62,13 +65,15 @@
 .field-gallery figure.is-active {
   position: relative;
   opacity: 1;
+  visibility: visible;
   transform: translateX(0) scale(1);
   z-index: 3;
   pointer-events: auto;
 }
 
 .field-gallery figure.is-prev {
-  opacity: .55;
+  opacity: .6;
+  visibility: visible;
   transform: translateX(-75%) scale(.82);
   z-index: 2;
   pointer-events: auto;
@@ -76,7 +81,8 @@
 }
 
 .field-gallery figure.is-next {
-  opacity: .55;
+  opacity: .6;
+  visibility: visible;
   transform: translateX(75%) scale(.82);
   z-index: 2;
   pointer-events: auto;
@@ -88,11 +94,13 @@
   justify-content: center;
   align-items: center;
   gap: 18px;
-  margin-top: -1.5rem;
-  margin-bottom: 2.5rem;
+  margin: -1.5rem 0 2.5rem;
 }
 
 .gallery-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--muted, #999);
   background: transparent;
   color: inherit;
@@ -132,6 +140,7 @@
   }
 
   .field-gallery figure {
+    flex-basis: 76%;
     width: 76%;
   }
 
@@ -158,6 +167,7 @@
   }
 
   .field-gallery figure {
+    flex-basis: 82%;
     width: 82%;
   }
 
@@ -428,57 +438,86 @@
 </footer>
 
 <script>
-document.querySelectorAll('.field-gallery').forEach((gallery) => {
-  const figures = Array.from(gallery.querySelectorAll('figure'));
-  if (!figures.length) return;
+document.addEventListener('DOMContentLoaded', function () {
+  const galleries = document.querySelectorAll('.field-gallery');
 
-  let active = 0;
+  galleries.forEach(function (gallery) {
+    const figures = Array.from(gallery.querySelectorAll('figure'));
 
-  const controls = document.createElement('div');
-  controls.className = 'gallery-controls';
-  controls.innerHTML = `
-    <button type="button" aria-label="Previous photo">&#8592;</button>
-    <span class="gallery-count" aria-live="polite"></span>
-    <button type="button" aria-label="Next photo">&#8594;</button>
-  `;
+    if (figures.length === 0) return;
 
-  gallery.after(controls);
+    let activeIndex = 0;
 
-  const [previous, next] = controls.querySelectorAll('button');
-  const count = controls.querySelector('.gallery-count');
+    const controls = document.createElement('div');
+    controls.className = 'gallery-controls';
 
-  function updateGallery() {
-    figures.forEach((figure, index) => {
-      figure.classList.remove('is-active', 'is-prev', 'is-next');
+    const previousButton = document.createElement('button');
+    previousButton.type = 'button';
+    previousButton.setAttribute('aria-label', 'Previous photo');
+    previousButton.textContent = '←';
 
-      if (index === active) {
-        figure.classList.add('is-active');
-      } else if (index === (active - 1 + figures.length) % figures.length) {
-        figure.classList.add('is-prev');
-      } else if (index === (active + 1) % figures.length) {
-        figure.classList.add('is-next');
-      }
+    const count = document.createElement('span');
+    count.className = 'gallery-count';
+    count.setAttribute('aria-live', 'polite');
+
+    const nextButton = document.createElement('button');
+    nextButton.type = 'button';
+    nextButton.setAttribute('aria-label', 'Next photo');
+    nextButton.textContent = '→';
+
+    controls.appendChild(previousButton);
+    controls.appendChild(count);
+    controls.appendChild(nextButton);
+
+    gallery.parentNode.insertBefore(controls, gallery.nextSibling);
+
+    function updateGallery() {
+      figures.forEach(function (figure, index) {
+        figure.classList.remove('is-active', 'is-prev', 'is-next');
+
+        if (index === activeIndex) {
+          figure.classList.add('is-active');
+        } else if (
+          index === (activeIndex - 1 + figures.length) % figures.length
+        ) {
+          figure.classList.add('is-prev');
+        } else if (
+          index === (activeIndex + 1) % figures.length
+        ) {
+          figure.classList.add('is-next');
+        }
+      });
+
+      count.textContent = (activeIndex + 1) + ' / ' + figures.length;
+    }
+
+    function moveGallery(direction) {
+      activeIndex =
+        (activeIndex + direction + figures.length) % figures.length;
+
+      updateGallery();
+    }
+
+    previousButton.addEventListener('click', function () {
+      moveGallery(-1);
     });
 
-    count.textContent = `${active + 1} / ${figures.length}`;
-  }
+    nextButton.addEventListener('click', function () {
+      moveGallery(1);
+    });
 
-  function move(direction) {
-    active = (active + direction + figures.length) % figures.length;
+    figures.forEach(function (figure) {
+      figure.addEventListener('click', function () {
+        if (figure.classList.contains('is-prev')) {
+          moveGallery(-1);
+        } else if (figure.classList.contains('is-next')) {
+          moveGallery(1);
+        }
+      });
+    });
+
     updateGallery();
-  }
-
-  previous.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
-
-  figures.forEach((figure) => {
-    figure.addEventListener('click', () => {
-      if (figure.classList.contains('is-prev')) move(-1);
-      if (figure.classList.contains('is-next')) move(1);
-    });
   });
-
-  updateGallery();
 });
 </script>
 

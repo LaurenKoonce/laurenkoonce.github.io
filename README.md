@@ -7,7 +7,7 @@ This is a static HTML/CSS portfolio designed for GitHub Pages.
 - `about.html`, `projects.html`, `beyond.html`, `resume.html`, `contact.html` — main pages
 - `projects/` — individual project case-study pages
 - `styles.css` and `script.js` — site styling and small navigation interaction
-- `assets/` — resume PDF
+- `assets/` — photos, project figures, videos, and resumes
 
 ## Preview locally
 Open `index.html` in a web browser. For a more realistic local preview, run a simple local web server from this folder:

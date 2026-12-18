@@ -28,6 +28,42 @@
     height: 220px;
   }
 }
+.project-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  align-items: start;
+}
+
+.project-photos figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.project-photos .gallery-image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+
+.project-photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.project-photos .field-photo img {
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 700px) {
+  .project-photos {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 
@@ -92,35 +128,35 @@
 <p>Selected design figures, site photographs, and restoration planning materials.</p>
 
 <!-- PHOTO GALLERY -->
-<div class="project-photos" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:1.5rem;">
+<div class="project-photos">
 
-<div>
-<div style="width:100%;height:260px;overflow:hidden;background:#e2e4d7;">
-<img src="../assets/Downstreamview.png" alt="Downstream view of Crawford Creek BDA" style="width:100%;height:100%;object-fit:cover;display:block;">
+<figure>
+<div class="gallery-image">
+<img src="../assets/Downstreamview.png" alt="Downstream view of Crawford Creek BDA" loading="lazy">
 </div>
-<p class="caption">BDA configuration and design details</p>
-</div>
+<figcaption class="caption">BDA configuration and design details</figcaption>
+</figure>
 
-<div>
-<div style="width:100%;height:260px;overflow:hidden;background:#e2e4d7;">
-<img src="../assets/Estimatedbackwaterextent.png" alt="Estimated future backwater extent for the BDAs" style="width:100%;height:100%;object-fit:contain;display:block;">
+<figure>
+<div class="gallery-image">
+<img src="../assets/Estimatedbackwaterextent.png" alt="Estimated future backwater extent for the BDAs" loading="lazy">
 </div>
-<p class="caption">Projected backwater extent for each BDA and pre-existing site information</p>
-</div>
+<figcaption class="caption">Projected backwater extent for each BDA and pre-existing site information</figcaption>
+</figure>
 
-<div>
-<div style="width:100%;height:260px;overflow:hidden;background:#e2e4d7;">
-<img src="../assets/ProfileView.png" alt="CAD profile view of the Crawford Creek beaver dam analogs" style="width:100%;height:100%;object-fit:contain;display:block;">
+<figure>
+<div class="gallery-image">
+<img src="../assets/ProfileView.png" alt="CAD profile view of the Crawford Creek beaver dam analogs" loading="lazy">
 </div>
-<p class="caption">BDA profile and structural design</p>
-</div>
+<figcaption class="caption">BDA profile and structural design</figcaption>
+</figure>
 
-<div>
-<div style="width:100%;height:260px;overflow:hidden;background:#e2e4d7;">
-<img src="../assets/frog.png" alt="Columbia spotted frog" style="width:100%;height:100%;object-fit:contain;display:block;">
+<figure class="field-photo">
+<div class="gallery-image">
+<img src="../assets/frog.png" alt="Columbia spotted frog" loading="lazy">
 </div>
-<p class="caption">Columbia spotted frog found on site</p>
-</div>
+<figcaption class="caption">Columbia spotted frog found on site</figcaption>
+</figure>
 
 </div>
 

@@ -16,11 +16,9 @@ Find the sentence you want to change and replace only that text. You do not need
 
 ## Add your own photos
 1. Put your image files in the `assets` folder.
-2. Use simple filenames, for example `homepage-photo.jpg` and `mountaineering.jpg`.
-3. In the HTML, replace the placeholder `<div class="photo-placeholder">...</div>` with:
-   `<img src="assets/homepage-photo.jpg" alt="Describe the photograph">`
-4. For the large mountaineering photo on the homepage, use `assets/mountaineering.jpg`.
-5. For the large photo on `beyond.html`, use `../assets/mountaineering.jpg` only if the HTML page is inside the `projects` folder; `beyond.html` is in the root, so use `assets/mountaineering.jpg`.
+2. Update the relevant `<img src>` in `index.html`, `beyond.html`, or a project page in `projects/`.
+3. Pages in the site root use paths such as `assets/your-photo.jpg`; project pages use `../assets/your-photo.jpg`.
+4. Existing image frames control how photos fit and crop. Replace the image source without changing the frame styles unless you also intend to change the page layout.
 
 For project pages, add approved maps, charts, or field photographs to `assets/` and use a relative path such as `../assets/your-project-map.png` inside files in the `projects/` folder.
 

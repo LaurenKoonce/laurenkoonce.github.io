@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -19,39 +20,103 @@
   border-radius: 5px;
 }
 
+/* Interactive photo carousels */
+
 .field-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
   margin: 2rem 0 3rem;
+  min-height: 360px;
+  overflow: hidden;
 }
 
 .field-gallery figure {
+  position: absolute;
+  width: 62%;
+  max-width: 520px;
   margin: 0;
-  min-width: 0;
+  opacity: 0;
+  transform: translateX(100%) scale(.78);
+  transition: transform .45s ease, opacity .45s ease;
+  pointer-events: none;
 }
 
-.field-gallery img {
+.field-gallery figure img {
   display: block;
   width: 100%;
-  height: 230px;
+  height: 300px;
   object-fit: cover;
   border-radius: 5px;
 }
 
-.field-gallery figcaption {
+.field-gallery figure figcaption {
   font-size: 0.85rem;
   line-height: 1.5;
   margin-top: 9px;
   color: var(--muted, #666);
 }
 
-.field-gallery .wide-photo {
-  grid-column: span 2;
+.field-gallery figure.is-active {
+  position: relative;
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  z-index: 3;
+  pointer-events: auto;
 }
 
-.field-gallery .wide-photo img {
-  height: 270px;
+.field-gallery figure.is-prev {
+  opacity: .55;
+  transform: translateX(-75%) scale(.82);
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.field-gallery figure.is-next {
+  opacity: .55;
+  transform: translateX(75%) scale(.82);
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.gallery-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: -1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.gallery-controls button {
+  border: 1px solid var(--muted, #999);
+  background: transparent;
+  color: inherit;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: background .2s ease, color .2s ease;
+}
+
+.gallery-controls button:hover {
+  background: var(--muted, #999);
+  color: white;
+}
+
+.gallery-controls button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.gallery-count {
+  font-size: 0.85rem;
+  color: var(--muted, #666);
 }
 
 .photo-caption {
@@ -63,17 +128,23 @@
 
 @media (max-width: 700px) {
   .field-gallery {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    min-height: 280px;
   }
 
-  .field-gallery img,
-  .field-gallery .wide-photo img {
-    height: 175px;
+  .field-gallery figure {
+    width: 76%;
   }
 
-  .field-gallery .wide-photo {
-    grid-column: span 2;
+  .field-gallery figure img {
+    height: 220px;
+  }
+
+  .field-gallery figure.is-prev {
+    transform: translateX(-65%) scale(.78);
+  }
+
+  .field-gallery figure.is-next {
+    transform: translateX(65%) scale(.78);
   }
 
   .project-hero img {
@@ -83,11 +154,21 @@
 
 @media (max-width: 420px) {
   .field-gallery {
-    grid-template-columns: 1fr;
+    min-height: 250px;
   }
 
-  .field-gallery .wide-photo {
-    grid-column: span 1;
+  .field-gallery figure {
+    width: 82%;
+  }
+
+  .field-gallery figure img {
+    height: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field-gallery figure {
+    transition: none;
   }
 }
 </style>
@@ -136,6 +217,7 @@
       src="../assets/IMG_5607.jpg"
       alt="PeeWee Falls and mountain view along the Salmo Passage Trail near Metaline, Washington">
   </div>
+
   <p class="photo-caption" style="margin-bottom:2rem;">
     PeeWee Falls, Metaline, Washington · Salmo Passage Trail preliminary design review.
   </p>
@@ -157,7 +239,7 @@
 
       <div class="field-gallery">
 
-        <figure class="wide-photo">
+        <figure>
           <img
             src="../assets/WetlandDelineation.JPG"
             alt="Conducting a wetland delineation in the field"
@@ -181,13 +263,21 @@
           <figcaption>Fisheries monitoring and fish measurements</figcaption>
         </figure>
 
+        <figure>
+          <img
+            src="../assets/Electrofishing.jpg"
+            alt="Participating in electrofishing during fisheries fieldwork"
+            loading="lazy">
+          <figcaption>Electrofishing and fisheries monitoring</figcaption>
+        </figure>
+
       </div>
 
       <ul class="clean">
         <li>Conducted wetland delineations and stream assessments to document site conditions and habitat features.</li>
         <li>Collected vegetation data and supported invasive plant identification and monitoring.</li>
         <li>Participated in aquatic invasive species inspections and monitoring.</li>
-        <li>Collected fish measurements and supported fisheries fieldwork.</li>
+        <li>Collected fish measurements and supported fisheries fieldwork, including electrofishing, pool counts, and PIT tagging.</li>
       </ul>
 
 
@@ -203,7 +293,7 @@
 
       <div class="field-gallery">
 
-        <figure class="wide-photo">
+        <figure>
           <img
             src="../assets/PrettyStream_while_Pool_measuring.jpg"
             alt="Stream habitat near an engineered log jam restoration site"
@@ -230,32 +320,58 @@
       </div>
 
       <ul class="clean">
-        <li>Led the design of a beaver dam analog restoration project at Crawford Creek.</li>
+        <li>Led the design of a beaver dam analog restoration project at multiple sites.</li>
         <li>Evaluated engineered log jam pool habitat and associated stream conditions.</li>
         <li>Supported riparian restoration through native planting and habitat enhancement.</li>
         <li>Contributed to fish passage evaluations and culvert replacement planning.</li>
-        <li>Worked with engineers to incorporate climate considerations and environmental constraints into infrastructure planning.</li>
+        <li>Worked with engineers to incorporate climate considerations and environmental constraints into infrastructure planning for bridge and culvert designs.</li>
       </ul>
 
 
       <h2>GIS &amp; environmental analysis</h2>
 
       <p>
-        GIS and spatial analysis have been important tools for
-        interpreting environmental conditions and supporting
-        project planning. I have also coordinated with outside
-        specialists to obtain aerial imagery and elevation data
-        for project-specific needs.
+        I’ve used spatial analysis to evaluate environmental conditions and
+        support project planning, while coordinating with
+        outside specialists to acquire LiDAR data and aerial
+        imagery for environmental monitoring and restoration projects.
       </p>
 
       <ul class="clean">
-        <li>Developed GIS maps and spatial analyses to support environmental assessments and planning.</li>
-        <li>Used field observations and spatial information to evaluate site conditions and restoration opportunities.</li>
-        <li>Coordinated with aerial LiDAR and imagery specialists to obtain project-specific data.</li>
-        <li>Organized and interpreted environmental information for project documentation and decision-making.</li>
+        <li>Completed GIS mapping and spatial analysis for more than 40 environmental projects.</li>
+        <li>Developed interactive mapping tools to track field samples and analyze their spatial distribution.</li>
+        <li>Measured backwater extent and ponding associated with beaver dam analogs to evaluate restoration performance.</li>
+        <li>Produced maps and figures documenting existing site conditions, construction impacts, and post-construction changes for environmental permitting reports.</li>
       </ul>
 
 
+      <h2>Environmental permitting &amp; project coordination</h2>
+
+      <p>
+        In addition to field and technical work, I have helped
+        coordinate environmental projects, prepare regulatory
+        documentation, and organize information needed to move
+        projects through planning and review.
+      </p>
+
+      <ul class="clean">
+        <li>Prepared and supported Environmental Site Assessment Report (ESAR) submissions for 5 restoration projects.</li>
+        <li>Contributed to programmatic environmental submissions and supporting documentation under NEPA and SEPA.</li>
+        <li>Coordinated, as the Project Manager, updated LiDAR and aerial imagery acquisition, topographic data products, and vegetation cover and height analysis for Seattle City Light restoration monitoring..</li>
+        <li>Developed an internal website to support environmental intake form processing and organization of incoming utility-wide project information.</li>
+      </ul>
+
+
+      <h2>Technical methods</h2>
+
+      <p>
+        Wetland delineation · Stream assessment · Fisheries monitoring ·
+        Habitat restoration · Fish passage planning · GIS and spatial
+        analysis · Aerial LiDAR and imagery project management · Environmental
+        permitting · Technical documentation · Project coordination ·
+        Website development
+      </p>
+      
       <h2>Water resources</h2>
 
       <p>
@@ -274,35 +390,6 @@
           Cedar River watershed, an important source of Seattle's drinking water.
         </figcaption>
       </figure>
-
-
-      <h2>Environmental permitting &amp; project coordination</h2>
-
-      <p>
-        In addition to field and technical work, I have helped
-        coordinate environmental projects, prepare regulatory
-        documentation, and organize information needed to move
-        projects through planning and review.
-      </p>
-
-      <ul class="clean">
-        <li>Prepared and supported Environmental Site Assessment Report (ESAR) submissions.</li>
-        <li>Contributed to programmatic environmental submissions and supporting documentation.</li>
-        <li>Assisted with permitting coordination and environmental review.</li>
-        <li>Coordinated consulting tasks, including arranging aerial LiDAR and imagery services.</li>
-        <li>Developed a website to support environmental intake form processing and organization of incoming project information.</li>
-      </ul>
-
-
-      <h2>Technical methods</h2>
-
-      <p>
-        Wetland delineation · Stream assessment · Fisheries monitoring ·
-        Habitat restoration · Fish passage planning · GIS and spatial
-        analysis · Aerial LiDAR and imagery coordination · Environmental
-        permitting · Technical documentation · Project coordination ·
-        Website development
-      </p>
 
     </article>
 
@@ -340,8 +427,61 @@
   </div>
 </footer>
 
+<script>
+document.querySelectorAll('.field-gallery').forEach((gallery) => {
+  const figures = Array.from(gallery.querySelectorAll('figure'));
+  if (!figures.length) return;
+
+  let active = 0;
+
+  const controls = document.createElement('div');
+  controls.className = 'gallery-controls';
+  controls.innerHTML = `
+    <button type="button" aria-label="Previous photo">&#8592;</button>
+    <span class="gallery-count" aria-live="polite"></span>
+    <button type="button" aria-label="Next photo">&#8594;</button>
+  `;
+
+  gallery.after(controls);
+
+  const [previous, next] = controls.querySelectorAll('button');
+  const count = controls.querySelector('.gallery-count');
+
+  function updateGallery() {
+    figures.forEach((figure, index) => {
+      figure.classList.remove('is-active', 'is-prev', 'is-next');
+
+      if (index === active) {
+        figure.classList.add('is-active');
+      } else if (index === (active - 1 + figures.length) % figures.length) {
+        figure.classList.add('is-prev');
+      } else if (index === (active + 1) % figures.length) {
+        figure.classList.add('is-next');
+      }
+    });
+
+    count.textContent = `${active + 1} / ${figures.length}`;
+  }
+
+  function move(direction) {
+    active = (active + direction + figures.length) % figures.length;
+    updateGallery();
+  }
+
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+
+  figures.forEach((figure) => {
+    figure.addEventListener('click', () => {
+      if (figure.classList.contains('is-prev')) move(-1);
+      if (figure.classList.contains('is-next')) move(1);
+    });
+  });
+
+  updateGallery();
+});
+</script>
+
 <script src="../script.js"></script>
 </body>
 </html>
-
-
